@@ -10,12 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;font:17px/1.5 "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--sky);display:grid;grid-template-rows:1fr auto;overflow-x:hidden}
-body{--sky:#f6d9b8;--land:#c9694a;--sun:#fff4dc;--ink:#3b1f1a}body[data-scene="1"]{--sky:#bfe0e2;--land:#2f7d6b;--sun:#ffd34d;--ink:#0f3a36}body[data-scene="2"]{--sky:#23305c;--land:#141b38;--sun:#f4ead0;--ink:#f4ead0}
+body{--sky:#f4f2ec;--land:#b9b4ab;--sun:#c9f24d;--ink:#14150f}body[data-scene="1"]{--sky:#e2e0da;--land:#6b3fd4;--sun:#c9f24d;--ink:#14150f}body[data-scene="2"]{--sky:#14150f;--land:#3f3e3c;--sun:#f4f2ec;--ink:#f4f2ec}
 main{position:relative;overflow:hidden;min-height:360px}svg{position:absolute;inset:0;width:100%;height:100%}
 h1{position:absolute;inset-inline-start:clamp(20px,6vw,88px);top:clamp(24px,8vh,88px);margin:0;font-size:clamp(3rem,11vw,9rem);line-height:.95;letter-spacing:-.04em;font-weight:700}
-footer{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:16px clamp(20px,6vw,88px);background:#fff;color:#1d1d1b}
-label{display:flex;align-items:center;gap:8px}select,button{font:inherit;min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid #1d1d1b;background:#fff;color:inherit;cursor:pointer}
-button{background:#1d1d1b;color:#fff;font-weight:500;padding-inline:22px}button:disabled{opacity:.6;cursor:default}a{color:inherit;margin-inline-start:auto}
+footer{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:16px clamp(20px,6vw,88px);background:#fff;color:#14150f}
+label{display:flex;align-items:center;gap:8px}select,button{font:inherit;min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid #14150f;background:#fff;color:inherit;cursor:pointer}
+button{background:#14150f;color:#fff;font-weight:500;padding-inline:22px}button:disabled{opacity:.6;cursor:default}a{color:inherit;margin-inline-start:auto}
 </style>
 </head>
 <body data-scene="0">
@@ -32,7 +32,7 @@ button{background:#1d1d1b;color:#fff;font-weight:500;padding-inline:22px}button:
 <script type="module">
 import { play, ORDERS, GLYPHS } from './glyph-transitions.js'
 const $ = (id) => document.getElementById(id)
-const scenes = [['Morning', 860, 470, '#3b1f1a', '#f6d9b8'], ['Noon', 640, 190, '#0f3a36', '#bfe0e2'], ['Night', 900, 230, '#f4ead0', '#23305c']]
+const scenes = [['Morning', 860, 470, '#14150f', '#f4f2ec'], ['Noon', 640, 190, '#14150f', '#e2e0da'], ['Night', 900, 230, '#f4f2ec', '#14150f']]
 for (const [id, names] of [['order', Object.keys(ORDERS)], ['glyphs', Object.keys(GLYPHS)]]) $(id).append(...names.map((n) => new Option(n)))
 let i = 0
 $('next').addEventListener('click', async () => {

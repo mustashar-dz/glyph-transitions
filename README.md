@@ -23,8 +23,8 @@ Page and scene transitions made of characters. They arrive in order, cover the p
   button.addEventListener('click', () =>
     play({
       order: 'diagonal',
-      background: '#14213d',
-      color: '#f4f1ea',
+      background: '#14150f',
+      color: '#f4f2ec',
       onCovered: () => showNextPage(),
     })
   );
@@ -39,7 +39,7 @@ Page and scene transitions made of characters. They arrive in order, cover the p
 | `glyphs` | `GLYPHS.code` | Any string. `GLYPHS` has `code`, `digits`, `latin` and `arabic` |
 | `duration` | `1400` | Milliseconds |
 | `cell` | `22` | Size of a character cell, in pixels |
-| `background`, `color` | navy, cream | The cover and its characters |
+| `background`, `color` | ink, ivory | The cover and its characters |
 | `spread` | `0.25` | Width of the moving edge |
 | `container` | the window | A positioned element to cover instead |
 

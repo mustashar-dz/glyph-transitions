@@ -51,7 +51,7 @@ export function cellAt(x, y, cols, rows, progress, tick, { order = 'lines', glyp
  * `t` runs from 0 to 1: the characters cover the page until 0.5, then leave it in the same order.
  */
 export function drawFrame(ctx, width, height, t, options = {}) {
-  const { cell = 22, color = '#f4f1ea', background = '#14213d', font = 'ui-monospace, Menlo, Consolas, monospace', frame = Math.round(t * 60) } = options;
+  const { cell = 22, color = '#f4f2ec', background = '#14150f', font = 'ui-monospace, Menlo, Consolas, monospace', frame = Math.round(t * 60) } = options;
   if (typeof (options.order ?? 'lines') === 'string' && !ORDERS[options.order ?? 'lines']) throw new Error(`Unknown order: ${options.order}`);
   ctx.clearRect(0, 0, width, height);
   if (t <= 0 || t >= 1) return;
