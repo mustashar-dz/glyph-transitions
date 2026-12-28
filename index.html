@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>glyph-transitions demo</title>
+<meta name="description" content="Page transitions made of characters, in order">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font:17px/1.5 "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--sky);display:grid;grid-template-rows:1fr auto;overflow-x:hidden}
+body{--sky:#f6d9b8;--land:#c9694a;--sun:#fff4dc;--ink:#3b1f1a}body[data-scene="1"]{--sky:#bfe0e2;--land:#2f7d6b;--sun:#ffd34d;--ink:#0f3a36}body[data-scene="2"]{--sky:#23305c;--land:#141b38;--sun:#f4ead0;--ink:#f4ead0}
+main{position:relative;overflow:hidden;min-height:360px}svg{position:absolute;inset:0;width:100%;height:100%}
+h1{position:absolute;inset-inline-start:clamp(20px,6vw,88px);top:clamp(24px,8vh,88px);margin:0;font-size:clamp(3rem,11vw,9rem);line-height:.95;letter-spacing:-.04em;font-weight:700}
+footer{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:16px clamp(20px,6vw,88px);background:#fff;color:#1d1d1b}
+label{display:flex;align-items:center;gap:8px}select,button{font:inherit;min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid #1d1d1b;background:#fff;color:inherit;cursor:pointer}
+button{background:#1d1d1b;color:#fff;font-weight:500;padding-inline:22px}button:disabled{opacity:.6;cursor:default}a{color:inherit;margin-inline-start:auto}
+</style>
+</head>
+<body data-scene="0">
+<main>
+  <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle id="sun" cx="860" cy="470" r="110" fill="var(--sun)"/><path d="M0 520 L300 430 L560 520 L820 460 L1200 540 V700 H0Z" fill="var(--land)"/></svg>
+  <h1 id="title">Morning</h1>
+</main>
+<footer>
+  <button type="button" id="next">Next scene</button>
+  <label>Order <select id="order"></select></label>
+  <label>Characters <select id="glyphs"></select></label>
+  <a href="https://github.com/mustashar-dz/glyph-transitions">Code on GitHub</a>
+</footer>
+<script type="module">
+import { play, ORDERS, GLYPHS } from './glyph-transitions.js'
+const $ = (id) => document.getElementById(id)
+const scenes = [['Morning', 860, 470, '#3b1f1a', '#f6d9b8'], ['Noon', 640, 190, '#0f3a36', '#bfe0e2'], ['Night', 900, 230, '#f4ead0', '#23305c']]
+for (const [id, names] of [['order', Object.keys(ORDERS)], ['glyphs', Object.keys(GLYPHS)]]) $(id).append(...names.map((n) => new Option(n)))
+let i = 0
+$('next').addEventListener('click', async () => {
+  const [name, x, y, ink, sky] = scenes[(i + 1) % scenes.length]
+  $('next').disabled = true
+  await play({
+    order: $('order').value,
+    glyphs: GLYPHS[$('glyphs').value],
+    background: sky,
+    color: ink,
+    onCovered() {
+      i = (i + 1) % scenes.length
+      document.body.dataset.scene = i
+      $('title').textContent = name
+      $('sun').setAttribute('cx', x)
+      $('sun').setAttribute('cy', y)
+    },
+  })
+  $('next').disabled = false
+})
+</script>
+</body>
+</html>

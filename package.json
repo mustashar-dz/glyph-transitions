@@ -1,0 +1,15 @@
+{
+  "name": "glyph-transitions",
+  "version": "1.0.0",
+  "description": "Page and scene transitions made of characters, in order, with no dependency",
+  "type": "module",
+  "main": "glyph-transitions.js",
+  "types": "index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./glyph-transitions.js" } },
+  "files": ["glyph-transitions.js", "index.d.ts"],
+  "scripts": { "test": "node --test" },
+  "keywords": ["transition", "canvas", "ascii", "animation", "rtl", "arabic"],
+  "repository": "github:mustashar-dz/glyph-transitions",
+  "author": "Mustashar (https://mustashar.org)",
+  "license": "MIT"
+}
